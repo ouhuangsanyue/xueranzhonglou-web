@@ -1,0 +1,34 @@
+<view class="container full-screen report-bg">
+  <view class="winner-banner {{winnerTeam === 'Good' ? 'good-win' : 'evil-win'}}">
+    <text class="winner-text">{{winnerTeam === 'Good' ? '好人阵营 胜利！' : '邪恶阵营 胜利！'}}</text>
+  </view>
+
+  <view class="report-card glass-panel">
+    <view class="section-title">全场 MVP</view>
+    <view class="mvp-section">
+        <image class="mvp-avatar" src="{{mvp.avatar || '/assets/default_avatar.png'}}"></image>
+        <view class="mvp-info">
+            <text class="mvp-name">{{mvp.nickname}} ({{mvp.roleName}})</text>
+            <text class="mvp-reason">{{mvp.reason}}</text>
+        </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="section-title">死亡名单</view>
+    <scroll-view scroll-y class="death-list">
+        <block wx:for="{{deathOrder}}" wx:key="nickname">
+            <view class="death-item">
+                <text class="death-day">Day {{item.day}}</text>
+                <text class="death-name">{{item.nickname}}</text>
+                <text class="death-role">({{item.role}})</text>
+            </view>
+        </block>
+    </scroll-view>
+  </view>
+
+  <view class="action-section">
+    <button class="jelly-btn share-btn" bindtap="shareReport">分享战报</button>
+    <button class="jelly-btn home-btn" bindtap="backToHome">返回大厅</button>
+  </view>
+</view>

@@ -1,0 +1,97 @@
+<view class="container full-screen">
+  <!-- Initializing State -->
+  <view class="loading-state" wx:if="{{pageStatus === 'initializing'}}">
+    <view class="spinner"></view>
+    <text class="loading-text">正在推开房门...</text>
+  </view>
+
+  <!-- Error State -->
+  <view class="error-state" wx:elif="{{pageStatus === 'error'}}">
+    <image class="error-icon" src="/assets/icons/ghost.png"></image>
+    <text class="error-title">进入房间失败</text>
+    <text class="error-message">{{errorMessage}}</text>
+    <button class="gothic-btn primary" bindtap="goBack">返回首页</button>
+  </view>
+
+  <!-- Ready State -->
+  <block wx:else>
+    <!-- Top Bar -->
+    <view class="top-bar">
+      <image class="brand-icon" src="/assets/icons/ghost.png"></image>
+      <text class="brand-text">AI说书人</text>
+      <view class="ws-status {{wsConnected ? 'online' : 'offline'}}">
+        <view class="status-dot"></view>
+        <text class="status-text">{{wsConnected ? '已连接' : '连接中...'}}</text>
+      </view>
+    </view>
+
+    <!-- Room Info Card -->
+    <view class="room-info-card">
+      <text class="room-label">房间号</text>
+      <text class="room-number">{{roomId}}</text>
+      <view class="room-meta">
+        <text class="room-name" wx:if="{{roomName}}">{{roomName}}</text>
+        <text class="player-count-badge">{{playerCount}} / {{maxSeats}} 人</text>
+      </view>
+      <view class="role-dist-container">
+        <view class="role-dist" wx:if="{{playerCount >= 5}}">
+          <view class="dist-item"><text class="dist-num">{{roleDist[0]}}</text><text class="dist-label">村民</text></view>
+          <view class="dist-item"><text class="dist-num">{{roleDist[1]}}</text><text class="dist-label">外来</text></view>
+          <view class="dist-item"><text class="dist-num">{{roleDist[2]}}</text><text class="dist-label">爪牙</text></view>
+          <view class="dist-item"><text class="dist-num">{{roleDist[3]}}</text><text class="dist-label">恶魔</text></view>
+        </view>
+        <view class="role-dist-hint" wx:else>
+          <text>至少需要5名玩家才可计算角色分配</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Seat Grid -->
+    <scroll-view class="seat-scroll" scroll-y="true">
+      <view class="player-grid-section">
+        <view class="player-slot" wx:for="{{seats}}" wx:key="index">
+          <!-- Occupied seat -->
+          <block wx:if="{{item.occupied}}">
+            <view class="avatar-circle filled {{item.isHost ? 'is-host' : ''}} {{item.isSelf ? 'is-self' : ''}}">
+              <view class="seat-number-badge">{{item.index + 1}}</view>
+              <image class="slot-avatar" src="{{item.player.avatarUrl || '/assets/avatars/default.png'}}"></image>
+              <view class="host-badge" wx:if="{{item.isHost}}">房主</view>
+              <view class="self-badge" wx:if="{{item.isSelf && !item.isHost}}">我</view>
+            </view>
+            <text class="slot-nickname">{{item.player.nickname}}</text>
+          </block>
+
+          <!-- Empty seat: "+" with "邀请" -->
+          <block wx:else>
+            <view class="avatar-circle empty" bindtap="invitePlayer">
+              <view class="seat-number-badge empty-badge">{{item.index + 1}}</view>
+              <text class="plus-icon">+</text>
+            </view>
+            <text class="slot-invite">邀请</text>
+          </block>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- Footer Actions -->
+    <view class="footer-action">
+      <!-- Host View -->
+      <block wx:if="{{isHost}}">
+        <button class="gothic-btn primary start-game-btn {{canStart ? '' : 'disabled'}}" bindtap="startGame">
+          <text>开始游戏 ({{playerCount}}/{{maxSeats}})</text>
+        </button>
+      </block>
+
+      <!-- Guest View -->
+      <block wx:else>
+        <view class="waiting-hint">
+          <text class="waiting-hint-text">等待房主开始游戏...</text>
+        </view>
+      </block>
+
+      <button class="gothic-btn exit-room-btn" bindtap="exitRoom">
+        <text>退出房间</text>
+      </button>
+    </view>
+  </block>
+</view>

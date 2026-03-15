@@ -1,0 +1,53 @@
+<wxs module="utils">
+  module.exports = {
+    isValidTarget: function(validTargets, id) {
+      if (!validTargets || !validTargets.length) return false;
+      for (var i = 0; i < validTargets.length; i++) {
+        if (validTargets[i] === id) return true;
+      }
+      return false;
+    },
+    isSelected: function(selectedTargets, id) {
+      if (!selectedTargets || !selectedTargets.length) return false;
+      for (var i = 0; i < selectedTargets.length; i++) {
+        if (selectedTargets[i] === id) return true;
+      }
+      return false;
+    }
+  };
+</wxs>
+
+<view class="night-action-mask {{show ? 'visible' : ''}}">
+  <view class="night-action-container glass-panel">
+    <view class="header">
+      <text class="role-action-name" wx:if="{{actionData.roleName}}">{{actionData.roleName}}</text>
+      <text class="timer-title">操作倒计时：{{timeLeft}}</text>
+    </view>
+    
+    <text class="action-desc">{{actionData.skillPrompt || '请选择一名玩家使用技能：'}}</text>
+
+    <!-- Multi-target hint -->
+    <view class="select-hint" wx:if="{{maxTargets > 1}}">
+      <text class="select-hint-text">已选 {{selectedTargets.length}} / {{maxTargets}} 名玩家</text>
+    </view>
+    
+    <view class="target-list">
+      <block wx:for="{{players}}" wx:key="id">
+        <view 
+            class="target-item {{utils.isSelected(selectedTargets, item.id) ? 'selected' : ''}} {{(actionData.validTargets && !utils.isValidTarget(actionData.validTargets, item.id)) ? 'disabled' : ''}} {{item.isDead ? 'is-dead' : ''}}"
+            bindtap="onSelectTarget"
+            data-id="{{item.id}}"
+        >
+            <image class="target-avatar" src="{{item.avatar || '/assets/default_avatar.png'}}"></image>
+            <text class="target-name">{{item.nickname}}</text>
+            <view class="select-order" wx:if="{{utils.isSelected(selectedTargets, item.id) && maxTargets > 1}}">✓</view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="action-buttons">
+        <button class="jelly-btn confirm-btn {{isEvil ? 'evil' : 'good'}} {{selectedTargets.length < maxTargets ? 'btn-disabled' : ''}}" bindtap="confirmAction">确认</button>
+        <button class="jelly-btn cancel-btn" bindtap="cancelAction">跳过</button>
+    </view>
+  </view>
+</view>

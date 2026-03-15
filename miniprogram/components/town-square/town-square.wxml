@@ -1,0 +1,31 @@
+<view class="town-square-container">
+  <block wx:for="{{layoutPlayers}}" wx:key="id">
+    <view 
+      class="player-seat {{item.isDead ? 'dead' : ''}} {{item.id === myId ? 'is-me' : ''}} {{item.status || ''}}" 
+      style="left: {{item.x}}rpx; top: {{item.y}}rpx;"
+      bindtap="onTapPlayer"
+      data-index="{{index}}"
+    >
+      <view class="avatar-ring">
+        <image class="avatar" src="{{item.avatar || '/assets/default_avatar.png'}}"></image>
+        <view class="me-overlay" wx:if="{{item.id === myId}}">我</view>
+        <view class="death-shroud" wx:if="{{item.isDead}}">
+            <image class="skull-icon" src="/assets/icons/skull.png"></image>
+        </view>
+        <view class="player-mark {{item.mark}}" wx:if="{{item.mark}}"></view>
+      </view>
+
+      <view class="vote-count" wx:if="{{item.isDead && !item.voteUsed}}" style="{{item.voteCountStyle}}" catchtap="onConsumeVote" data-index="{{index}}">票</view>
+      <text class="seat-num" style="{{item.seatNumStyle}}">{{index + 1}}</text>
+      <text class="nickname" wx:if="{{!denseMode}}">{{item.nickname}}</text>
+    </view>
+  </block>
+  
+  <!-- Central decoration (Clocktower) -->
+  <view class="clocktower-center">
+    <image class="clock-face" src="/assets/ui/clock_face.png"></image>
+    <view class="center-player-name" wx:if="{{denseMode && focusedPlayerName}}">
+        <text class="name-text">{{focusedPlayerName}}</text>
+    </view>
+  </view>
+</view>

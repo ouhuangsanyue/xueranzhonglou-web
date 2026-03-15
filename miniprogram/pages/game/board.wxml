@@ -1,0 +1,236 @@
+<view class="container full-screen {{backgroundClass}}">
+
+  
+  <view class="phase-indicator glass-panel {{phase}}">
+    <text class="phase-text">{{phase === 'NIGHT' ? '第 ' + dayCount + ' 夜' : '第 ' + (dayCount + 1) + ' 天'}}</text>
+  </view>
+
+  <!-- Skills Entry Button (Top Left) -->
+  <view class="skills-btn" bindtap="toggleSkillsList">
+    <text class="skills-btn-icon">📜</text>
+    <text class="skills-btn-text">技能</text>
+  </view>
+
+  <!-- Role Card -->
+  <view class="role-info-card {{isRoleCollapsed ? 'collapsed' : ''}} {{isMeDead ? 'is-dead' : ''}} side-{{screenSide}}" 
+        style="{{roleCardStyle}}"
+        bindtap="toggleRoleCard"
+        catchtouchmove="onRoleDragMove"
+        bindtouchstart="onRoleDragStart"
+  >
+    <view class="role-header">
+      <view class="role-icon-container">
+          <image class="role-icon" src="{{role.image}}"></image>
+          <text class="skill-text">身份</text>
+      </view>
+      <text class="role-name" wx:if="{{!isRoleCollapsed}}">{{role.name}}</text>
+      <text class="toggle-btn" wx:if="{{!isRoleCollapsed}}">▼</text>
+    </view>
+    <view class="role-desc">{{role.description}}</view>
+  </view>
+
+  <view class="board-area">
+    <town-square players="{{players}}" phase="{{phase}}" myId="{{mySessionId}}" bindplayertap="onPlayerTap" bindconsumeVote="onConsumeVote"></town-square>
+  </view>
+  
+  <!-- Host Control: Go to Night -->
+  <view class="host-controls" wx:if="{{isHost && phase === 'DAY'}}">
+    <button class="night-btn" bindtap="onForceNight">入夜</button>
+  </view>
+
+  <scroll-view class="log-area glass-panel" scroll-y scroll-into-view="{{logScrollAnchor}}" scroll-with-animation>
+    <block wx:for="{{messageLog}}" wx:key="*this">
+        <view class="log-item" id="log-item-{{index}}">{{item}}</view>
+    </block>
+  </scroll-view>
+
+  <notebook class="notebook-comp" players="{{players}}" myId="{{mySessionId}}"></notebook>
+  
+  <night-action 
+    show="{{isNightActionVisible}}" 
+    actionData="{{nightActionData}}" 
+    players="{{players}}"
+    isEvil="{{players[0].isEvil}}"
+    bindaction="onNightAction"
+    bindcancel="onCancelNightAction"
+  ></night-action>
+
+  <!-- Bluff Picker for Evil -->
+  <view class="bluff-picker-overlay {{showBluffPicker ? 'visible' : ''}}">
+    <view class="bluff-modal">
+        <text class="bluff-title">选择伪装身份</text>
+        <text class="bluff-subtitle">你是邪恶阵营。你需要伪装成一个好人角色来混淆视听。</text>
+        <view class="bluff-options">
+            <block wx:for="{{bluffs}}" wx:key="*this">
+                <button class="bluff-btn {{selectedBluff === item ? 'selected' : ''}}" bindtap="onSelectBluff" data-role="{{item}}">{{item}}</button>
+            </block>
+        </view>
+        <button class="bluff-confirm-btn" bindtap="onConfirmBluff" disabled="{{!selectedBluff}}">确 认</button>
+    </view>
+  </view>
+
+  <!-- Night Info Modal -->
+  <view class="bluff-picker-overlay {{showNightInfoModal ? 'visible' : ''}}" style="{{nightInfoAnimating ? 'background: rgba(0,0,0,0); backdrop-filter: blur(0px); pointer-events: none;' : ''}}">
+    <view class="bluff-modal night-info-modal {{nightInfoAnimating ? 'anim-shrink-fly' : ''}}" style="{{nightInfoAnimStyle}}" wx:if="{{showNightInfoModal}}">
+        <text class="bluff-title" style="color: #64B5F6; text-shadow: 0 0 10rpx #64B5F6;">📜 获取的情报</text>
+        <view class="night-info-content">
+            <text>{{nightInfoText}}</text>
+        </view>
+        <button class="bluff-confirm-btn" style="background: linear-gradient(90deg, #1E88E5, #1565C0); box-shadow: 0 8rpx 24rpx rgba(30, 136, 229, 0.4);" bindtap="onConfirmNightInfo">记录笔记</button>
+    </view>
+  </view>
+
+  <!-- Nomination Modal -->
+  <view class="bluff-picker-overlay {{showNominationModal ? 'visible' : ''}}">
+    <view class="bluff-modal" wx:if="{{showNominationModal}}">
+        <text class="bluff-title" style="color: #E65100; text-shadow: 0 0 10rpx #FFB74D;">⚖️ 玩家提名</text>
+        <view class="night-info-content" style="text-align: center; margin: 40rpx 0;">
+            <text style="font-size: 32rpx; color: #4E342E; line-height: 1.6;">{{nominationMessage}}</text>
+            <text style="display: block; margin-top: 20rpx; font-weight: bold; color: #D84315;">请选择是否同意？</text>
+        </view>
+        <view style="display: flex; justify-content: space-between; gap: 30rpx; width: 100%;">
+            <button class="bluff-confirm-btn" style="flex: 1; background: #E0E0E0; color: #757575; box-shadow: none;" bindtap="onCancelNomination">不同意</button>
+            <button class="bluff-confirm-btn" style="flex: 1; background: linear-gradient(90deg, #43A047, #2E7D32); box-shadow: 0 8rpx 24rpx rgba(67, 160, 71, 0.4);" bindtap="onConfirmNomination">同 意</button>
+        </view>
+    </view>
+  </view>
+
+  <!-- Skills List Modal -->
+  <view class="bluff-picker-overlay {{showSkillsList ? 'visible' : ''}}" bindtap="toggleSkillsList">
+    <view class="skills-modal" catchtap="stopProp">
+        <view class="skills-modal-header">
+            <text class="skills-main-title">职业技能大全</text>
+        </view>
+        <scroll-view scroll-y class="skills-scroll">
+            
+            <view class="skill-category-title" style="border-left: 8rpx solid #1976D2; color: #1976D2;" catchtap="toggleSkillCategory" data-category="TOWNSFOLK">
+                <text>镇民</text>
+                <text>{{skillCategoriesState.TOWNSFOLK ? '▼' : '▶'}}</text>
+            </view>
+            <view wx:if="{{skillCategoriesState.TOWNSFOLK}}">
+                <block wx:for="{{allRoles}}" wx:key="id" wx:if="{{item.team === 'TOWNSFOLK'}}">
+                    <view class="skill-item">
+                        <view class="skill-header">
+                            <text class="skill-name-text {{item.team}}">{{item.name}}</text>
+                        </view>
+                        <text class="skill-desc-text">{{item.description}}</text>
+                    </view>
+                </block>
+            </view>
+
+            <view class="skill-category-title" style="border-left: 6rpx solid #66BB6A; color: #66BB6A;" catchtap="toggleSkillCategory" data-category="OUTSIDER">
+                <text>外来者</text>
+                <text>{{skillCategoriesState.OUTSIDER ? '▼' : '▶'}}</text>
+            </view>
+            <view wx:if="{{skillCategoriesState.OUTSIDER}}">
+                <block wx:for="{{allRoles}}" wx:key="id" wx:if="{{item.team === 'OUTSIDER'}}">
+                    <view class="skill-item">
+                        <view class="skill-header">
+                            <text class="skill-name-text {{item.team}}">{{item.name}}</text>
+                        </view>
+                        <text class="skill-desc-text">{{item.description}}</text>
+                    </view>
+                </block>
+            </view>
+
+            <view class="skill-category-title" style="border-left: 6rpx solid #FF5252; color: #FF5252;" catchtap="toggleSkillCategory" data-category="EVIL">
+                <text>邪恶阵营</text>
+                <text>{{skillCategoriesState.EVIL ? '▼' : '▶'}}</text>
+            </view>
+            <view wx:if="{{skillCategoriesState.EVIL}}">
+                <block wx:for="{{allRoles}}" wx:key="id" wx:if="{{item.team === 'EVIL'}}">
+                    <view class="skill-item">
+                        <view class="skill-header">
+                            <text class="skill-name-text {{item.team}}">{{item.name}}</text>
+                        </view>
+                        <text class="skill-desc-text">{{item.description}}</text>
+                    </view>
+                </block>
+            </view>
+
+            <view class="skill-category-title" style="border-left: 6rpx solid #D50000; color: #D50000;" catchtap="toggleSkillCategory" data-category="DEMON">
+                <text>恶魔</text>
+                <text>{{skillCategoriesState.DEMON ? '▼' : '▶'}}</text>
+            </view>
+            <view wx:if="{{skillCategoriesState.DEMON}}">
+                <block wx:for="{{allRoles}}" wx:key="id" wx:if="{{item.team === 'DEMON'}}">
+                    <view class="skill-item">
+                        <view class="skill-header">
+                            <text class="skill-name-text {{item.team}}">{{item.name}}</text>
+                        </view>
+                        <text class="skill-desc-text">{{item.description}}</text>
+                    </view>
+                </block>
+            </view>
+
+        </scroll-view>
+        <view class="skills-close-area">
+            <button class="close-skills-btn" bindtap="toggleSkillsList">关闭</button>
+        </view>
+    </view>
+  </view>
+
+  <!-- Night Summary Modal -->
+  <view class="bluff-picker-overlay visible" wx:if="{{showNightSummary && !showGameOver}}">
+    <view class="night-summary-modal">
+        <view class="night-summary-header">
+            <text class="night-summary-icon">🌅</text>
+            <text class="night-summary-title">{{nightSummaryTitle}}</text>
+        </view>
+        <view class="night-summary-body">
+            <block wx:for="{{nightSummaryEvents}}" wx:key="*this">
+                <view class="night-summary-event">
+                    <text>{{item}}</text>
+                </view>
+            </block>
+        </view>
+        <button class="night-summary-btn" bindtap="dismissNightSummary">天亮了，继续游戏</button>
+    </view>
+  </view>
+
+  <!-- Game Over Modal -->
+  <view class="game-over-overlay {{showGameOver ? 'visible' : ''}}">
+    <!-- Firework Particles -->
+    <view class="fireworks-container" wx:if="{{showGameOver}}">
+        <view class="firework firework-1"></view>
+        <view class="firework firework-2"></view>
+        <view class="firework firework-3"></view>
+        <view class="firework firework-4"></view>
+        <view class="firework firework-5"></view>
+        <view class="firework firework-6"></view>
+        <view class="firework firework-7"></view>
+        <view class="firework firework-8"></view>
+        <view class="firework firework-9"></view>
+        <view class="firework firework-10"></view>
+        <view class="firework firework-11"></view>
+        <view class="firework firework-12"></view>
+    </view>
+    <view class="game-over-modal {{gameOverIsGoodWin ? 'good-win' : 'evil-win'}}" wx:if="{{showGameOver}}">
+        <text class="game-over-icon">🏆</text>
+        <text class="game-over-title">游戏结束</text>
+        <view class="game-over-winner-box">
+            <text class="game-over-winner">{{gameOverWinner}}</text>
+        </view>
+        <text class="game-over-message">{{gameOverMessage}}</text>
+
+        <!-- 玩家身份揭示 -->
+        <view class="reveal-section" wx:if="{{gameOverPlayers.length > 0}}">
+            <text class="reveal-section-title">身份揭晓</text>
+            <scroll-view class="reveal-scroll" scroll-y>
+                <view class="reveal-row {{item.isMe ? 'reveal-me' : ''}} {{item.isDead ? 'reveal-dead' : ''}}" wx:for="{{gameOverPlayers}}" wx:key="nickname">
+                    <text class="reveal-nickname">{{item.isMe ? '👤 ' + item.nickname : item.nickname}}</text>
+                    <view class="reveal-role-tag {{item.isEvil ? 'evil-tag' : 'good-tag'}}">
+                        <text>{{item.roleName}}</text>
+                    </view>
+                    <text class="reveal-status" wx:if="{{item.isDead}}">💀</text>
+                </view>
+            </scroll-view>
+        </view>
+
+        <view class="game-over-buttons">
+            <button class="game-over-btn secondary-btn" bindtap="playAgain">再来一局</button>
+            <button class="game-over-btn primary-btn" bindtap="returnToHome">返回首页</button>
+        </view>
+    </view>
+  </view>
+</view>

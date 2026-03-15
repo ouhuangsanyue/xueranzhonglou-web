@@ -1,0 +1,430 @@
+/* ============================
+   Top Bar
+   ============================ */
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.brand-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+.brand-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--gold);
+  flex: 1;
+}
+
+/* WebSocket status indicator */
+.ws-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 30rpx;
+  background: rgba(255,255,255,0.05);
+}
+
+.status-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.ws-status.online .status-dot {
+  background: #4CAF50;
+  box-shadow: 0 0 8rpx rgba(76, 175, 80, 0.6);
+}
+
+.ws-status.offline .status-dot {
+  background: #FF9800;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-text {
+  font-size: 20rpx;
+  color: #9E9E9E;
+}
+
+/* ============================
+   Room Info Card
+   ============================ */
+.room-info-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1rpx solid rgba(197, 160, 89, 0.3);
+  border-radius: 16rpx;
+  padding: 30rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.4);
+}
+
+.room-label {
+  font-size: 22rpx;
+  color: #9E9E9E;
+  margin-bottom: 6rpx;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+}
+
+.room-number {
+  font-size: 60rpx;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 8rpx;
+  text-shadow: 0 2rpx 8rpx rgba(197, 160, 89, 0.3);
+}
+
+.room-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 12rpx;
+}
+
+.room-name {
+  font-size: 24rpx;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.player-count-badge {
+  font-size: 22rpx;
+  color: var(--gold);
+  background: rgba(197, 160, 89, 0.1);
+  border: 1rpx solid rgba(197, 160, 89, 0.3);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* ============================
+   Role Distribution
+   ============================ */
+.role-dist-container {
+  width: 100%;
+  margin-top: 20rpx;
+  padding-top: 10rpx;
+  border-top: 1rpx solid rgba(197, 160, 89, 0.1);
+}
+
+.role-dist {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16rpx;
+    border-radius: 12rpx;
+    border: 1rpx solid rgba(197, 160, 89, 0.2);
+}
+
+.dist-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.dist-num {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: var(--gold);
+    margin-bottom: 4rpx;
+}
+
+.dist-label {
+    font-size: 20rpx;
+    color: #9E9E9E;
+}
+
+/* Role Colors */
+.dist-item:nth-child(1) .dist-num { color: #4dabf7; } /* Villager */
+.dist-item:nth-child(2) .dist-num { color: #74c0fc; } /* Outsider */
+.dist-item:nth-child(3) .dist-num { color: #ff922b; } /* Minion */
+.dist-item:nth-child(4) .dist-num { color: #e03131; } /* Demon */
+
+.role-dist-hint {
+  width: 100%;
+  text-align: center;
+  padding: 16rpx;
+  font-size: 22rpx;
+  color: #9E9E9E;
+  margin-top: 0;
+}
+
+/* ============================
+   Seat Grid
+   ============================ */
+.seat-scroll {
+  width: 100%;
+  flex: 1;
+  margin-bottom: 180rpx;
+}
+
+.player-grid-section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx 16rpx;
+  padding: 10rpx 10rpx 30rpx;
+}
+
+.player-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.avatar-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-bottom: 12rpx;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+/* Occupied seat */
+.avatar-circle.filled {
+  border: 3rpx solid var(--gold);
+  background: rgba(197, 160, 89, 0.08);
+}
+
+.avatar-circle.filled.is-host {
+  border-color: var(--gold);
+  box-shadow: 0 0 24rpx rgba(197, 160, 89, 0.3);
+}
+
+.avatar-circle.filled.is-self {
+  border-color: #4CAF50;
+  box-shadow: 0 0 20rpx rgba(76, 175, 80, 0.2);
+}
+
+/* Empty seat */
+.avatar-circle.empty {
+  border: 3rpx dashed rgba(197, 160, 89, 0.25);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+}
+
+.avatar-circle.empty:active {
+  background: rgba(197, 160, 89, 0.08);
+  transform: scale(0.95);
+}
+
+/* Seat number badge */
+.seat-number-badge {
+  position: absolute;
+  top: -6rpx;
+  left: -6rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1A1A1A;
+  font-size: 20rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
+}
+
+.seat-number-badge.empty-badge {
+  background: rgba(197, 160, 89, 0.3);
+  color: #9E9E9E;
+}
+
+/* Avatar image */
+.slot-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* Plus icon for empty seats */
+.plus-icon {
+  font-size: 56rpx;
+  color: rgba(197, 160, 89, 0.35);
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Host badge */
+.host-badge {
+  position: absolute;
+  bottom: -8rpx;
+  background: var(--gold);
+  color: #1A1A1A;
+  font-size: 18rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 20rpx;
+  font-weight: bold;
+  z-index: 2;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
+}
+
+/* Self badge */
+.self-badge {
+  position: absolute;
+  bottom: -8rpx;
+  background: #4CAF50;
+  color: white;
+  font-size: 18rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 20rpx;
+  font-weight: bold;
+  z-index: 2;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
+}
+
+/* Nickname text */
+.slot-nickname {
+  font-size: 22rpx;
+  color: var(--text-color);
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140rpx;
+}
+
+/* Invite text for empty slot */
+.slot-invite {
+  font-size: 22rpx;
+  color: rgba(197, 160, 89, 0.4);
+  letter-spacing: 2rpx;
+}
+
+/* ============================
+   Footer Actions
+   ============================ */
+.footer-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30rpx 40rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--bg-color) 60%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  z-index: 10;
+}
+
+.start-game-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.exit-room-btn {
+  background: transparent !important;
+  color: #90A4AE !important;
+  border-color: rgba(144, 164, 174, 0.3) !important;
+  box-shadow: none !important;
+  font-size: 28rpx !important;
+}
+
+.exit-room-btn:active {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Waiting hint for non-host players */
+.waiting-hint {
+  width: 100%;
+  padding: 24rpx;
+  text-align: center;
+  background: rgba(197, 160, 89, 0.06);
+  border: 1rpx solid rgba(197, 160, 89, 0.15);
+  border-radius: 12rpx;
+}
+
+.waiting-hint-text {
+  font-size: 28rpx;
+  color: var(--gold);
+  opacity: 0.7;
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ============================
+   Loading & Error States
+   ============================ */
+.loading-state, .error-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+.spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(197, 160, 89, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: var(--gold);
+  letter-spacing: 2rpx;
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+.error-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.8;
+  filter: grayscale(100%);
+}
+
+.error-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #F44336;
+  margin-bottom: 16rpx;
+}
+
+.error-message {
+  font-size: 28rpx;
+  color: #9E9E9E;
+  margin-bottom: 60rpx;
+  text-align: center;
+  padding: 0 40rpx;
+}

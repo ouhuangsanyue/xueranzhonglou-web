@@ -1,0 +1,276 @@
+.town-square-container {
+  position: relative;
+  width: 700rpx;
+  height: 700rpx;
+  margin: 0 auto;
+}
+
+.player-seat {
+  position: absolute;
+  width: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.avatar-ring {
+  position: relative;
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--text-color);
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.3);
+  background: var(--primary-dark);
+  overflow: visible; /* Ensure mark ring is visible */
+}
+
+/* Me Overlay Mask */
+.me-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Semi-transparent mask */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    font-size: 36rpx;
+    font-weight: 900;
+    z-index: 10; /* Below Death Shroud (15) */
+    text-shadow: 0 0 6rpx rgba(0,0,0,0.8);
+    border: 2rpx solid rgba(255,255,255,0.3);
+}
+
+.player-seat.dead .avatar-ring {
+  border-color: #546E7A;
+  /* Removed grayscale here to keep mark colored */
+  opacity: 0.8;
+}
+
+.player-seat.dead .avatar {
+    filter: grayscale(100%);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* Death Overlay - White Slash */
+/* Death Overlay - DIE Text */
+.death-shroud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    z-index: 15; /* Below Mark (25) */
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.death-shroud::after {
+    content: 'DIE';
+    color: #E0E0E0; /* Light Gray text */
+    font-size: 32rpx; /* Smaller to fit in 90px avatar */
+    font-weight: 900;
+    text-shadow: 0 0 6rpx rgba(0,0,0,0.8);
+    /* Initial state handled by animation */
+    border: 3rpx solid #BDBDBD; /* Gray border */
+    padding: 2rpx 8rpx;
+    border-radius: 8rpx;
+    background: rgba(0, 0, 0, 0.6);
+    animation: smashIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0; /* Start invisible */
+}
+
+@keyframes smashIn {
+    0% {
+        opacity: 0;
+        transform: scale(5) rotate(10deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(0.5) rotate(-25deg); /* Smash hard */
+    }
+    70% {
+        transform: scale(1.2) rotate(-15deg); /* Bounce up */
+    }
+    90% {
+        transform: scale(0.9) rotate(-20deg); /* Settle */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-20deg);
+    }
+}
+
+/* Hide old elements */
+.skull-icon, .vote-lantern {
+    display: none;
+}
+
+
+.vote-lantern.off {
+    background: #546E7A;
+    box-shadow: none;
+}
+
+.seat-num {
+    position: absolute;
+    /* dynamic positioning overrides bottom/right */
+    background: #7CB342; /* Light Grass Green */
+    color: #FFFFFF; /* White text */
+     font-size: 22rpx; /* Slightly larger */
+    width: 40rpx; /* Slightly larger circle */
+    height: 40rpx;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40rpx;
+    border: 3rpx solid #FFFFFF; /* White border to pop against dark bg */
+    font-weight: 900; /* Extra bold */
+    z-index: 40; /* Ensure topmost */
+    box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.4);
+}
+
+.player-seat.dead .seat-num {
+    background: #8D5A5A; /* Muted/Faded Red (Solid) */
+    border-color: #B0BEC5;
+    color: #ECEFF1;
+}
+
+/* Remove namePos styles, default to bottom */
+.nickname {
+    position: absolute;
+    top: 105%; /* Always below avatar */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20rpx;
+    color: white;
+    background: rgba(0,0,0,0.7);
+    padding: 4rpx 10rpx;
+    border-radius: 12rpx;
+    text-align: center;
+    width: 120rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: bold;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.player-mark {
+    position: absolute;
+    top: -8rpx;
+    left: -8rpx;
+    width: 106rpx; /* Ring + 2*border + padding */
+    height: 106rpx;
+    border-radius: 50%;
+    border: 6rpx solid transparent;
+    z-index: 25; /* Above Death Shroud (15), Below Seat Num (40) */
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.player-mark.GOOD {
+    border-color: #00B0FF; /* Brighter Blue */
+    border-width: 8rpx; /* Thicker */
+    box-shadow: 0 0 20rpx #00B0FF; /* Stronger Glow */
+}
+
+.player-mark.BAD {
+    border-color: #F44336; /* Red */
+    box-shadow: 0 0 10rpx #F44336;
+}
+
+.player-mark.SUSPECT {
+    border-color: #FFD600; /* Bright Yellow */
+    box-shadow: 0 0 10rpx #FFD600;
+}
+
+/* Skill Effects */
+@keyframes shake {
+    0% { transform: translate(0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate(-4rpx, 0); }
+    20%, 40%, 60%, 80% { transform: translate(4rpx, 0); }
+    100% { transform: translate(0, 0); }
+}
+
+.player-seat.attacked .avatar-ring {
+    animation: shake 0.5s;
+    box-shadow: 0 0 20rpx #F44336;
+    border-color: #F44336;
+}
+
+.player-seat.poisoned .avatar-ring {
+    box-shadow: 0 0 20rpx #00E676;
+    border-color: #00E676;
+}
+
+.clocktower-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220rpx;
+    height: 220rpx;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+}
+
+.center-player-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200rpx;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.center-player-name .name-text {
+    color: #FFFFFF;
+    font-size: 36rpx; /* Larger font size */
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 4rpx 8rpx rgba(0,0,0,0.8); /* Strong shadow for visibility */
+    background: rgba(0,0,0,0.3); /* Subtle backdrop */
+    padding: 10rpx 20rpx;
+    border-radius: 20rpx;
+}
+
+/* Vote Count Indicator */
+.vote-count {
+    position: absolute;
+    /* dynamic positioning overrides bottom/right */
+    width: 40rpx; /* Slightly wider for character */
+    height: 40rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7); /* Translucent white to reduce harsh contrast */
+    color: #37474F; /* Dark Blue Grey text */
+    font-size: 24rpx;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2rpx solid rgba(255, 255, 255, 0.5); /* Subtle border */
+    box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.3);
+    z-index: 30;
+}

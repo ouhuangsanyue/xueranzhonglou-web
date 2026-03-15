@@ -1,0 +1,241 @@
+/* Global Page Settings */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Vertically center content */
+  /* Dark Deep Blue Background */
+  background: linear-gradient(180deg, #0a0e17 0%, #05070a 100%);
+  min-height: 100vh;
+  padding: 40rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.logo-title {
+  font-size: 80rpx;
+  font-weight: 900;
+  color: #ff3b3b; /* Bright Red */
+  letter-spacing: 4rpx;
+  text-shadow: 0 4rpx 10rpx rgba(255, 0, 0, 0.3);
+  margin-bottom: 10rpx;
+}
+
+.logo-subtitle {
+  font-size: 28rpx;
+  color: #a0a0a0;
+  letter-spacing: 2rpx;
+  font-family: sans-serif;
+}
+
+/* Login Card */
+.login-card {
+  width: 90%;
+  max-width: 600rpx;
+  background: rgba(13, 17, 26, 0.8); /* Dark semi-transparent card */
+  border: 1rpx solid #3a1c1c; /* Dark Red/Brown Border */
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 0 30rpx rgba(255, 0, 0, 0.05); /* Very subtle red glow */
+}
+
+/* Card Header */
+.card-header {
+  margin-bottom: 40rpx;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.welcome-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 14rpx;
+  filter: drop-shadow(0 0 2rpx #ff5a5a);
+}
+
+.welcome-title {
+  font-size: 34rpx;
+  color: #ff5a5a; /* Lighter Red */
+  font-weight: bold;
+}
+
+
+
+/* Form Section */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.input-label {
+  font-size: 26rpx;
+  color: #1a1e29; /* Dark text on dark bg? No, label should be visible. */
+  color: #333; /* Wait, background is dark. Label needs to be visible but subtle? */
+  /* Re-evaluating based on image. The label "用户名" is barely visible dark grey on dark bg in my imagination, 
+     but in the image it's actually Dark Grey text on the Card. 
+     Wait, the card background is dark. The text "用户名" is Dark Grey? 
+     Let's look at the image again. 
+     "用户名" is Dark Grey. The background is Very Dark Blue. 
+     So text color #333 on #0d111a is barely readable. 
+     Actually in the image, the label "用户名" is quite dark, partially blended. 
+     Let's try a slightly lighter grey for visibility or stick to the "subtle" look.
+     Let's use #4a4a4a.
+  */
+  color: #4a4a4a; 
+  font-weight: bold;
+}
+
+.username-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.avatar-select {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 12rpx;
+  background: #1f293a;
+  border: 1rpx solid #3a1c1c;
+}
+
+.custom-input {
+  flex: 1; /* Allow input to take remaining space */
+  height: 88rpx;
+  background: #141b26; /* Slightly lighter than card bg */
+  border: 1rpx solid #1f293a;
+  border-radius: 12rpx;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+  color: #ccc;
+  font-size: 30rpx;
+}
+
+.placeholder {
+  color: #444;
+}
+
+/* Buttons */
+.custom-btn {
+  width: 100% !important;
+  height: 88rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 0; 
+  margin: 0;
+}
+
+.create-btn {
+  background: #e60000; /* Vibrant Red */
+  color: white;
+  border: none;
+  box-shadow: 0 4rpx 10rpx rgba(230, 0, 0, 0.3);
+}
+
+.join-btn {
+  background: white;
+  color: #ff3b3b;
+  border: 1rpx solid #e60000; 
+  /* Wait, image shows White Background (or transparent with white border?) 
+     Let's look closer. 
+     It says "Join Room" in Red text. 
+     The button background is White in the image?
+     Actually, looking at the very bottom button "Join Room", it has a WHITE background and RED text/icon.
+  */
+  background: white;
+  color: #ff5a5a;
+  border: none;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10rpx 0;
+}
+
+.line {
+  height: 1rpx;
+  background: #2a2a2a;
+  flex: 1;
+}
+
+.divider-text {
+  margin: 0 20rpx;
+  font-size: 24rpx;
+  color: #6c757d; 
+}
+
+/* Player Count Slider section */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.count-value {
+    color: #e60000;
+    font-size: 28rpx;
+    font-weight: bold;
+}
+
+.custom-slider {
+    margin: 10rpx 0 20rpx 0;
+}
+
+.role-dist {
+    display: flex;
+    justify-content: space-between;
+    background: #141b26;
+    padding: 16rpx;
+    border-radius: 12rpx;
+    border: 1rpx solid #1f293a;
+}
+
+.dist-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.dist-num {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #ccc;
+    margin-bottom: 4rpx;
+}
+
+.dist-label {
+    font-size: 20rpx;
+    color: #666;
+}
+
+/* Role Colors */
+.dist-item:nth-child(1) .dist-num { color: #4dabf7; } /* Villager */
+.dist-item:nth-child(2) .dist-num { color: #74c0fc; } /* Outsider */
+.dist-item:nth-child(3) .dist-num { color: #ff922b; } /* Minion */
+.dist-item:nth-child(4) .dist-num { color: #e03131; } /* Demon */

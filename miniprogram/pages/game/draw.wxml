@@ -1,0 +1,26 @@
+<view class="container full-screen center-flex">
+  <view class="scene">
+    <view class="card {{isFlipped ? 'is-flipped' : ''}}" bindtap="flipCard">
+      <view class="card-face card-front">
+        <view class="pattern-bg"></view>
+        <image class="logo-sm" src="/assets/logo.png" mode="aspectFit"></image>
+        <text class="tap-hint">点击翻开身份</text>
+      </view>
+      
+      <view class="card-face card-back {{role.team}}">
+        <view class="role-header">
+            <text class="team-tag">{{role.teamText}}</text>
+            <text class="role-name">{{role.name}}</text>
+        </view>
+        <image class="role-image" src="{{role.image}}" mode="aspectFit"></image>
+            <view class="role-desc">
+                <text>{{role.description}}</text>
+            </view>
+      </view>
+    </view>
+  </view>
+
+  <button class="jelly-btn confirm-btn fade-in" wx:if="{{isFlipped}}" catchtap="confirmRole">
+    确认身份并入座
+  </button>
+</view>

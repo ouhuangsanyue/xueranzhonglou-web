@@ -1,0 +1,331 @@
+.notebook-trigger {
+  position: fixed;
+  bottom: 480rpx; /* Moved up to be between Enter Night button and player list */
+  right: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #3E2723; /* Deeper brown/leather color */
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.5);
+  z-index: 90;
+  border: 2rpx solid #C5A059; /* Gold border */
+}
+
+.quill-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-bottom: 4rpx;
+}
+
+.notebook-label {
+    font-size: 32rpx; /* Increased font size */
+    color: #FFD54F; /* Amber/Gold */
+    font-weight: bold;
+    text-align: center;
+    line-height: 1; /* Ensure vertical centering */
+}
+
+.notebook-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(93, 64, 55, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.notebook-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.notebook-content {
+  width: 90%;
+  height: 80%;
+  background: #FFF8E1;
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 40rpx rgba(93, 64, 55, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  border: 10rpx solid white;
+}
+
+.notebook-content::before {
+    content: '';
+    position: absolute;
+    left: 40rpx;
+    top: 0;
+    bottom: 0;
+    width: 4rpx;
+    background: rgba(255, 128, 171, 0.4);
+    z-index: 1;
+}
+
+.notebook-header {
+    height: 100rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40rpx;
+    border-bottom: 4rpx dashed #E0E0E0;
+    background: #FFF8E1;
+}
+
+.notebook-title {
+    font-size: 36rpx;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.close-btn {
+    font-size: 60rpx;
+    color: var(--accent-pink);
+    line-height: 60rpx;
+    font-weight: bold;
+}
+
+.notebook-body {
+    flex: 1;
+    display: flex;
+}
+
+.player-list-sidebar {
+    width: 30%;
+    border-right: 4rpx dashed #E0E0E0;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.5);
+    padding-left: 20rpx; /* Space for the line */
+}
+
+.player-num {
+    margin-right: 12rpx;
+    font-weight: bold;
+    min-width: 30rpx;
+}
+
+.sidebar-item {
+    padding: 24rpx;
+    border-bottom: 2rpx dashed #eee;
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #4E342E;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-item.active {
+    background: white;
+    color: var(--accent-blue);
+    font-weight: bold;
+    border-radius: 10rpx 0 0 10rpx;
+}
+
+.note-dot {
+    position: absolute;
+    right: 10rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14rpx;
+    height: 14rpx;
+    background: var(--accent-pink);
+    border-radius: 50%;
+}
+
+.note-area {
+    flex: 1;
+    padding: 40rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.target-label {
+    font-size: 32rpx;
+    color: #1565C0;
+    margin-bottom: 20rpx;
+    font-weight: bold;
+}
+
+.note-scroll-area {
+    flex: 1;
+    height: 100%; /* Important for scroll-view */
+    display: flex;
+    flex-direction: column;
+}
+
+.system-intel-box {
+    background: rgba(227, 242, 253, 0.8); /* Light blue background for intel */
+    border-left: 8rpx solid #1E88E5;
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+    border-radius: 8rpx;
+}
+
+.intel-text {
+    font-size: 30rpx;
+    color: #1565C0;
+    font-weight: bold;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.note-input {
+    width: 100%;
+    flex: 1;
+    min-height: 600rpx; /* Fallback height */
+    font-size: 32rpx;
+    line-height: 1.6;
+    color: #212121;
+    font-weight: 500;
+    background: rgba(255,255,255,0.7);
+    padding: 24rpx;
+    border-radius: 10rpx;
+    box-sizing: border-box;
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #BCAAA4;
+    font-size: 28rpx;
+}
+
+.all-notes-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10rpx;
+}
+
+.all-notes-item {
+    margin-bottom: 24rpx;
+    padding: 20rpx;
+    background: rgba(255,255,255,0.4);
+    border-radius: 10rpx;
+    border-bottom: 2rpx dashed #8D6E63;
+}
+
+.note-player-name {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 800;
+    color: #1565C0;
+    margin-bottom: 12rpx;
+}
+
+.note-content {
+    font-size: 32rpx;
+    color: #212121;
+    font-weight: 500;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+.empty-notes {
+    text-align: center;
+    color: #BCAAA4;
+    margin-top: 60rpx;
+}
+
+
+.name-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-name {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #3E2723;
+    line-height: 1.4;
+}
+
+.bluff-name {
+    font-size: 28rpx;
+    color: #E65100;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.notebook-badge {
+    position: absolute;
+    top: -10rpx;
+    right: -10rpx;
+    background: #E53935;
+    color: white;
+    font-size: 24rpx;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 44rpx;
+    height: 44rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.4);
+    z-index: 100;
+    border: 2rpx solid white;
+}
+
+@keyframes shakeBadge {
+  0% { transform: scale(1) rotate(0deg); }
+  10%, 30%, 50%, 70%, 90% { transform: scale(1.1) rotate(-10deg); }
+  20%, 40%, 60%, 80% { transform: scale(1.1) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.shake-anim {
+    animation: shakeBadge 1.5s ease-in-out infinite;
+}
+
+.global-intel-box {
+    margin-bottom: 30rpx;
+    padding: 20rpx;
+    background: rgba(255, 236, 179, 0.6);
+    border-radius: 10rpx;
+    border-left: 8rpx solid #FF8F00;
+}
+
+.global-intel-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 800;
+    color: #E65100;
+    margin-bottom: 12rpx;
+}
+
+.global-intel-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8rpx;
+}
+
+.intel-dot {
+    color: #FF8F00;
+    font-weight: bold;
+    margin-right: 12rpx;
+    font-size: 32rpx;
+    line-height: 1.4;
+}
+
+.intel-text-content {
+    font-size: 28rpx;
+    color: #4E342E;
+    line-height: 1.4;
+    word-wrap: break-word;
+    flex: 1;
+}

@@ -1,0 +1,52 @@
+<view class="container full-screen">
+  <!-- Logo Section -->
+  <view class="logo-section">
+    <text class="logo-title">血染钟楼</text>
+    <text class="logo-subtitle">Blood on the Clocktower</text>
+  </view>
+
+  <!-- Login/Room Card -->
+  <view class="login-card">
+    <!-- Welcome Header -->
+    <view class="card-header">
+      <view class="welcome-row">
+        <image class="welcome-icon" src="/assets/icons/users.png" /> 
+        <text class="welcome-title">欢迎来到游戏</text>
+      </view>
+
+    </view>
+
+    <!-- Form Section -->
+    <view class="form-section">
+        <!-- Username -->
+        <view class="input-group">
+            <text class="input-label">用户名</text>
+            <input class="custom-input" placeholder="输入您的用户名" placeholder-class="placeholder" value="{{nickname}}" bindinput="onInputNickname" />
+        </view>
+
+
+        <!-- Create Button -->
+        <button class="custom-btn create-btn" bindtap="createRoom">
+             <text>+ 创建房间</text>
+        </button>
+
+        <!-- Divider -->
+        <view class="divider">
+            <view class="line"></view>
+            <text class="divider-text">或</text>
+            <view class="line"></view>
+        </view>
+
+        <!-- Room ID -->
+        <view class="input-group">
+            <text class="input-label">房间号</text>
+            <input class="custom-input" type="number" placeholder="输入房间号" placeholder-class="placeholder" value="{{roomId}}" bindinput="onInputRoomId" />
+        </view>
+
+         <!-- Join Button -->
+         <button class="custom-btn join-btn" bindtap="joinRoom">
+             <text>→ 加入房间</text>
+        </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+    "usingComponents": {
+        "town-square": "../../components/town-square/town-square",
+        "night-action": "../../components/night-action/night-action",
+        "notebook": "../../components/notebook/notebook"
+    },
+    "navigationBarTitleText": "游戏进行中"
+}

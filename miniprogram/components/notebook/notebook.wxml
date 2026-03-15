@@ -1,0 +1,97 @@
+<view class="notebook-trigger" 
+      style="{{stylePos}}"
+      bindtap="toggle"
+      bindtouchstart="onTouchStart"
+      catchtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindlongpress="onLongPress">
+  <view class="notebook-badge {{unreadCount > 0 ? 'shake-anim' : ''}}" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+  <text class="notebook-label">笔记</text>
+</view>
+
+<view class="notebook-overlay {{isOpen ? 'visible' : ''}}" bindtap="close">
+  <view class="notebook-content paper-bg" catchtap="true">
+    <view class="notebook-header">
+        <text class="notebook-title">侦探笔记</text>
+        <view class="close-btn" bindtap="close">×</view>
+    </view>
+    
+    <view class="notebook-body">
+        <view class="player-list-sidebar">
+            <view 
+                class="sidebar-item {{viewAllMode ? 'active' : ''}}"
+                bindtap="toggleViewAll"
+            >
+                <text class="sidebar-name">总览</text>
+            </view>
+            <block wx:for="{{players}}" wx:key="id">
+                <view 
+                    class="sidebar-item {{selectedPlayerId === item.id ? 'active' : ''}}"
+                    bindtap="selectPlayer"
+                    data-id="{{item.id}}"
+                    data-name="{{item.id === myId ? '我的' : item.nickname}}"
+                >
+                    <text class="player-num">{{index + 1}}</text>
+                    <view class="name-container">
+                        <text class="sidebar-name">{{item.id === myId ? '我的' : item.nickname}}</text>
+                        <text class="bluff-name" wx:if="{{item.bluff}}">(伪装: {{item.bluff}})</text>
+                    </view>
+                    <view class="note-dot" wx:if="{{notes[item.id] || (item.id === myId && intel[myId])}}"></view>
+                </view>
+            </block>
+        </view>
+        
+        <view class="note-area">
+            <block wx:if="{{viewAllMode}}">
+                <text class="target-label">所有笔记</text>
+                <scroll-view scroll-y class="all-notes-list">
+                    
+                    <view class="global-intel-box" wx:if="{{globalIntel && globalIntel.length > 0}}">
+                        <text class="global-intel-title">【系统广播】</text>
+                        <block wx:for="{{globalIntel}}">
+                            <view class="global-intel-item">
+                                <text class="intel-dot">·</text>
+                                <text class="intel-text-content">{{item}}</text>
+                            </view>
+                        </block>
+                    </view>
+
+                    <block wx:for="{{players}}" wx:key="id">
+                        <view class="all-notes-item" wx:if="{{notes[item.id] || (item.id === myId && intel[item.id])}}">
+                            <text class="note-player-name">{{item.id === myId ? '【我的】情报记录' : item.nickname + ':'}}</text>
+                            <view class="system-intel-box" wx:if="{{item.id === myId && intel[item.id]}}">
+                                <text class="intel-text">{{intel[item.id]}}</text>
+                            </view>
+                            <text class="note-content" wx:if="{{notes[item.id]}}">{{notes[item.id]}}</text>
+                        </view>
+                    </block>
+                    <view class="empty-notes" wx:if="{{(!notes || Object.keys(notes).length === 0) && (!intel || Object.keys(intel).length === 0) && (!globalIntel || globalIntel.length === 0)}}">
+                        暂无任何笔记
+                    </view>
+                </scroll-view>
+            </block>
+            <block wx:elif="{{selectedPlayerId}}">
+                <!-- Fallback nickname logic using a WXS, or just keep what was there. We know it requires looking up by id -->
+                <text class="target-label" wx:if="{{selectedPlayerId === myId}}">【我的】情报记录</text>
+                <text class="target-label" wx:else>对 {{selectedPlayerName}} 的备注：</text>
+                
+                <scroll-view scroll-y enable-flex class="note-scroll-area">
+                    <view class="system-intel-box" wx:if="{{selectedPlayerId === myId && intel[myId]}}">
+                        <text class="intel-text">{{intel[myId]}}</text>
+                    </view>
+                    <textarea 
+                        class="note-input" 
+                        placeholder="{{selectedPlayerId === myId ? '补充你的个人记录...' : '记录对 ' + selectedPlayerName + ' 的怀疑...'}}" 
+                        value="{{notes[selectedPlayerId]}}"
+                        bindinput="onInputNote"
+                        maxlength="500"
+                    ></textarea>
+                </scroll-view>
+            </block>
+            <view class="empty-state" wx:else>
+                <text>点击左侧玩家头像开始记录</text>
+            </view>
+        </view>
+    </view>
+  </view>
+</view>

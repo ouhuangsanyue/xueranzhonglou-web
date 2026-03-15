@@ -1,0 +1,384 @@
+.scene {
+  width: 600rpx;
+  height: 900rpx;
+  perspective: 1500px;
+  margin-bottom: 60rpx;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20rpx 40rpx rgba(0,0,0,0.1);
+  overflow: hidden;
+  border: 10rpx solid white;
+}
+
+/* Mystical Premium Card Front */
+/* Mystical Premium Card Front - Cool Version */
+.card-front {
+  /* Complex gradient: Dark base, red glow in center-top, deep shadows edges */
+  background: radial-gradient(circle at 50% 30%, #5e0000, #2b0000 60%, #000000);
+  border: 4rpx solid #c9aa5e; /* Antique Gold */
+  box-shadow: 
+    0 0 40rpx rgba(180, 20, 20, 0.4), /* Outer red glow */
+    inset 0 0 120rpx rgba(0,0,0,0.9); /* Inner vignette */
+  overflow: hidden;
+}
+
+/* Metallic/Magical Border Glow */
+.card-front::after {
+    content: '';
+    position: absolute;
+    top: 14rpx; left: 14rpx; right: 14rpx; bottom: 14rpx;
+    border: 2rpx solid rgba(255, 215, 0, 0.3);
+    border-radius: 30rpx;
+    box-shadow: 0 0 20rpx rgba(255, 215, 0, 0.1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Dynamic Shimmer overlay */
+.card-front::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(
+        115deg,
+        transparent 45%,
+        rgba(255, 255, 255, 0.05) 48%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.05) 52%,
+        transparent 55%
+    );
+    animation: holograph 8s infinite linear;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.pattern-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.12;
+    /* Mystic geometric pattern */
+    background-image: 
+        linear-gradient(45deg, #c9aa5e 25%, transparent 25%, transparent 75%, #c9aa5e 75%, #c9aa5e),
+        linear-gradient(45deg, #c9aa5e 25%, transparent 25%, transparent 75%, #c9aa5e 75%, #c9aa5e);
+    background-position: 0 0, 20rpx 20rpx;
+    background-size: 40rpx 40rpx;
+    /* Mask to fade out edges */
+    -webkit-mask-image: radial-gradient(circle, black 20%, transparent 90%);
+    mask-image: radial-gradient(circle, black 20%, transparent 90%);
+}
+
+.logo-sm {
+    position: relative;
+    z-index: 3;
+    width: 200rpx;
+    height: 200rpx;
+    margin-bottom: 60rpx;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #4a0d0d, #1a0000);
+    border: 6rpx solid #c9aa5e;
+    padding: 30rpx;
+    box-shadow: 
+        0 0 60rpx rgba(255, 50, 0, 0.3),
+        inset 0 0 30rpx rgba(0,0,0,1);
+    animation: floatLogo 4s ease-in-out infinite;
+}
+
+.tap-hint {
+    z-index: 3;
+    color: #ffd700;
+    font-size: 34rpx;
+    text-shadow: 0 0 20rpx rgba(255, 140, 0, 0.8), 0 2rpx 4rpx rgba(0,0,0,0.8);
+    letter-spacing: 4rpx;
+    text-transform: uppercase;
+    font-weight: 900;
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+.card-back {
+  /* Default Evil/Dark Theme */
+  background: linear-gradient(135deg, #2c1a3d, #1a1025);
+  transform: rotateY(180deg);
+  color: #E0E0E0;
+  padding: 50rpx;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  border: 4rpx solid #FFD54F;
+}
+
+/* Good Team - Noble & Friendly Theme */
+/* Good Team - Tech Blue Theme */
+.card-back.villager {
+    /* Tech Blue - Modern and Vibrant */
+    background: linear-gradient(135deg, #005bea 0%, #00c6fb 100%);
+    border-color: #80d8ff; 
+    box-shadow: 
+        inset 0 0 40rpx rgba(255, 255, 255, 0.2),
+        0 0 30rpx rgba(0, 198, 255, 0.6);
+    color: #ffffff;
+}
+
+.card-back.villager::before {
+    /* Tech Grid overlay */
+    content: '';
+    position: absolute;
+    top: 10rpx; left: 10rpx; right: 10rpx; bottom: 10rpx;
+    border: 2rpx solid rgba(128, 216, 255, 0.3);
+    border-radius: 30rpx;
+    pointer-events: none;
+    /* Subtle grid */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30rpx 30rpx;
+}
+
+.card-back.outsider {
+    /* Sage / Forest Mist - Mysterious but harmless */
+    background: linear-gradient(160deg, #5b8c5a 0%, #2d462c 100%);
+    border-color: #ced6e0;
+    box-shadow: 
+        inset 0 0 40rpx rgba(206, 214, 224, 0.3),
+        0 10rpx 40rpx rgba(91, 140, 90, 0.4);
+    color: #f1f2f6;
+}
+
+.card-back.outsider::before {
+    /* Nature/Leaf pattern overlay */
+    content: '';
+    position: absolute;
+    top: 20rpx; left: 20rpx; right: 20rpx; bottom: 20rpx;
+    border: 2rpx solid rgba(255, 255, 255, 0.2);
+    border-radius: 20rpx;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+
+/* Good Team Typography - Clean & Elegant */
+.card-back.outsider .role-name {
+    color: #ffffff;
+    text-shadow: 0 4rpx 8rpx rgba(0,0,0,0.4);
+    font-family: serif;
+    letter-spacing: 2rpx;
+}
+
+/* Tech Blue Text Override */
+/* Tech Blue Text Override - Sharpened */
+.card-back.villager .role-name {
+    color: #ffffff;
+    /* Sharp drop shadow + Cyan Glow */
+    text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.8), 0 0 15rpx rgba(0, 198, 255, 0.6);
+    font-family: sans-serif;
+    font-weight: 900;
+    letter-spacing: 4rpx;
+}
+
+.card-back.villager .team-tag {
+    background: rgba(0, 0, 0, 0.3);
+    color: #80d8ff;
+    border-color: #40c4ff;
+    box-shadow: 0 0 10rpx rgba(0, 198, 255, 0.4);
+}
+
+.card-back.outsider .team-tag {
+    background: rgba(255,255,255,0.15);
+    color: #dfe6e9;
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* Tech Description Box - High Contrast */
+.card-back.villager .role-desc {
+    background: rgba(0, 20, 40, 0.6); /* Dark semi-transparent background */
+    color: #e1f5fe; /* Very light cyan text */
+    border: 2rpx solid rgba(64, 196, 255, 0.5); /* Tech border */
+    box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.3);
+    font-weight: 500;
+    text-shadow: 0 1rpx 2rpx rgba(0,0,0,0.8); /* Text shadow for readability */
+}
+
+.card-back.outsider .role-desc {
+    background: rgba(0, 0, 0, 0.2);
+    color: #f1f2f6;
+    border: 1rpx solid rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+}
+
+.card-back.villager .role-desc::before {
+    color: #40c4ff; /* Bright Cyan header */
+    opacity: 1;
+    text-shadow: 0 0 10rpx rgba(64, 196, 255, 0.4);
+    font-weight: bold;
+}
+
+.card-back.outsider .role-desc::before {
+    color: #bdc3c7; /* Soft Silver */
+    opacity: 1;
+}
+
+/* Evil Team overrides (keeping unchanged as requested) */
+.card-back.demon {
+    background: radial-gradient(circle at 50% 30%, #5e0000, #2b0000 60%, #000000); 
+    box-shadow: inset 0 0 60rpx rgba(244, 67, 54, 0.2);
+    border-color: #ef5350; 
+}
+.card-back.minion {
+    background: radial-gradient(circle at 50% 30%, #5d4037, #3e2723 60%, #1a0f0d);
+    box-shadow: inset 0 0 60rpx rgba(255, 112, 67, 0.2);
+    border-color: #ff8a65; 
+}
+
+.role-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Stacked header */
+    align-items: center;
+    margin-bottom: 30rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 2rpx solid rgba(255, 213, 79, 0.3);
+}
+
+.team-tag {
+    font-size: 24rpx;
+    background: rgba(255, 213, 79, 0.2);
+    color: #FFD54F;
+    padding: 6rpx 20rpx;
+    border-radius: 20rpx;
+    font-weight: bold;
+    margin-bottom: 10rpx;
+    border: 1rpx solid rgba(255, 213, 79, 0.5);
+}
+
+.role-name {
+    font-size: 64rpx;
+    font-weight: 900;
+    color: #FFD54F;
+    font-family: serif;
+    text-shadow: 0 4rpx 8rpx rgba(0,0,0,0.6);
+}
+
+.role-image {
+    width: 320rpx;
+    height: 320rpx;
+    margin: 10rpx 0 20rpx 0;
+    border-radius: 20rpx;
+    border: 4rpx solid #FFD54F;
+    box-shadow: 0 0 20rpx rgba(255, 213, 79, 0.3);
+    background: #333;
+}
+
+.role-desc {
+    font-size: 28rpx;
+    text-align: center;
+    line-height: 1.6;
+    color: white;
+    background: rgba(0,0,0,0.4);
+    padding: 30rpx;
+    border-radius: 12rpx;
+    width: 100%;
+    border: 2rpx solid rgba(255, 213, 79, 0.3);
+    position: relative;
+    font-weight: bold;
+    box-sizing: border-box;
+    margin-bottom: 20rpx;
+}
+
+.role-desc::before {
+    content: "【技能效果】";
+    display: block;
+    color: #FFD54F;
+    font-size: 26rpx;
+    margin-bottom: 16rpx;
+    opacity: 0.9;
+}
+
+.info-scroll-container {
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.night-info-box {
+    width: 100%;
+    padding: 20rpx;
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    text-align: left;
+    margin-bottom: 20rpx;
+}
+
+.evil-info {
+    background: rgba(139, 0, 0, 0.4);
+    border: 2rpx dashed #ff5252;
+}
+
+.good-info {
+    background: rgba(0, 100, 200, 0.4);
+    border: 2rpx dashed #80d8ff;
+}
+
+.night-info-title {
+    display: block;
+    font-size: 26rpx;
+    font-weight: bold;
+    margin-bottom: 12rpx;
+    color: #FFD54F; /* Bright color to standout */
+}
+
+.night-info-text {
+    font-size: 26rpx;
+    line-height: 1.6;
+    color: #f5f5f5;
+    white-space: pre-wrap;
+}
+
+.confirm-btn {
+    width: 70% !important;
+    background: #4CAF50;
+    box-shadow: 0 6rpx 0 #388E3C;
+    color: white;
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes holograph {
+    0% { transform: translateY(-30%) translateX(-30%) rotate(0deg); }
+    100% { transform: translateY(10%) translateX(10%) rotate(0deg); }
+}
+
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10rpx); }
+}
